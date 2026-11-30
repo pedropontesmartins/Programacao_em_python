@@ -9,8 +9,9 @@ def calcular(destino_id, embalagem, y, x, z, w, itens=1):
     raise ValueError("Destino inválido.")
   nome, dist = AEROPORTOS[destino_id]
   f = 0.26 if embalagem == "1" else 0.37  
-  custo_unit = ((y * x * z * w) * (1 + f)) * (1 + (dist * 9.8))
-  return nome, dist, custo_unit * itens
+  custo_unit2 = ((y *x*z)*w)*(dist *0.99*(f+1))
+  #custo_unit = ((y * x * z * w) * (1 + f)) * (1 + (dist * 0.02))
+  return nome, dist, custo_unit2 * itens
 def executar():
   print("\n\033[33m<<<<<<<<<< COTAÇÃO DE FRETE (Origem: Viracopos) >>>>>>>>>>\n")
   for k, (nome, dist) in AEROPORTOS.items():

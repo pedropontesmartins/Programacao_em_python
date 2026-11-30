@@ -48,6 +48,6 @@ def calc():
                 print("Resultado = ", resultado)
             elif opcao == "7":
                 resultado = num1*(num2/100)
-                print("Resultado = ", resultado, "%")
+                print(num1,"% de", num2, "é =", resultado)
         else:
             print("\033[31mOperação invalida!\033[0m")
