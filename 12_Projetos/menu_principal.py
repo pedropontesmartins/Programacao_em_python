@@ -17,4 +17,3 @@ def recebe_opção():
                 calc_frete.executar()
             case _:
                 print("\033[31mOpção invalida!\033[0m\n") 
-                
