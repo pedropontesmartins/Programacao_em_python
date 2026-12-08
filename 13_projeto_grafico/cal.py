@@ -1,12 +1,19 @@
 import math
 import customtkinter as ctk
-def abrir_calc():
+
+def abrir_calc(janela_menu_principal):
     ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("green")
 
-    janela = ctk.CTk()
+    janela = ctk.CTkToplevel(janela_menu_principal)
     janela.title("Calculadora")
     janela.geometry("800x550")
+    janela.resizable(False, False)
+
+    def voltar_para_menu():
+        janela.destroy()                  
+        janela_menu_principal.deiconify() 
+        janela.protocol("WM_DELETE_WINDOW", voltar_para_menu)
 
     ctk.CTkLabel(janela, text="Calculadora", font=("Arial", 24, "bold")).pack(pady=(20, 10))
 
@@ -15,7 +22,7 @@ def abrir_calc():
         "Subtração": ("Primeiro número", "Segundo número"),
         "Multiplicação": ("Primeiro número", "Segundo número"),
         "Divisão": ("Primeiro número", "Segundo número"),
-        "Raiz": ("Número da raiz (ex.: 9)", "Não usado na raiz"),
+        "Raiz": ("Número da raiz (ex.: 9)", "Numero de fora da raiz"),
         "Potência": ("Base (ex.: 2)", "Expoente (ex.: 3 → 2³ = 8)"),
         "Porcentagem": ("Porcentagem (ex.: 10)", "Valor (ex.: 200 → 10% de 200 = 20)"),
     }
@@ -30,12 +37,10 @@ def abrir_calc():
     num2 = ctk.CTkEntry(janela, placeholder_text="Segundo número", width=300)
     num2.pack(pady=8)
 
-
     def atualizar_dicas(escolha):
         p1, p2 = dicas[escolha]
         num1.configure(placeholder_text=p1)
         num2.configure(placeholder_text=p2)
-
 
     operacao.configure(command=atualizar_dicas)
 
@@ -45,7 +50,6 @@ def abrir_calc():
 
     resultado_label = ctk.CTkLabel(caixa, text="Resultado: —", font=("Arial", 18, "bold"), wraplength=390)
     resultado_label.pack(expand=True)
-
 
     def calcular():
         op = operacao.get()
@@ -78,7 +82,5 @@ def abrir_calc():
         except ValueError:
             resultado_label.configure(text="Digite números válidos")
 
-
-    ctk.CTkButton(janela, text="Calcular", command=calcular, width=420, height=70, font=("Terminal",18, "bold")).pack(pady=8)
-    ctk.CTkButton(janela, text="Sair", command=janela.destroy, width=420, height=70, font=("Terminal",18, "bold"), fg_color="#c0392b", hover_color="#922b21").pack(pady=8)
-    janela.mainloop()
+    ctk.CTkButton(janela, text="Calcular", command=calcular, width=420, height=70, font=("Terminal", 18, "bold")).pack(pady=8)
+    ctk.CTkButton(janela, text="Voltar ao Menu", command=voltar_para_menu, width=420, height=70, font=("Terminal", 18, "bold"), fg_color="#c0392b", hover_color="#922b21").pack(pady=8)

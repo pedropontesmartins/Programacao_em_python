@@ -1,12 +1,12 @@
 import customtkinter as ctk
 from PIL import Image
 import menu
-SENHA = "123"
-EMAIL = "dev@mail.etc"
+SENHA = ""
+EMAIL = ""
 
 def ir_para_sistema():
     janela.destroy()
-    menu.menu_p()
+    menu.menu()
 
 def valida_loggin():
     email_digitado = email.get()
