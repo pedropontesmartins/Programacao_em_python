@@ -13,7 +13,7 @@ def ir_para_calc_frete(menu_janela):
 
 def menu():
     menu_janela = ctk.CTk()
-    menu_janela.geometry("800x550")
+    menu_janela.geometry("800x700")
     menu_janela.resizable(False, False)
     menu_janela.title("Cota-frete menu principal")
 

@@ -7,7 +7,7 @@ def abrir_calc(janela_menu_principal):
 
     janela = ctk.CTkToplevel(janela_menu_principal)
     janela.title("Calculadora")
-    janela.geometry("800x550")
+    janela.geometry("800x700")
     janela.resizable(False, False)
 
     def voltar_para_menu():

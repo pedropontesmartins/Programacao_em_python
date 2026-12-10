@@ -25,7 +25,7 @@ ctk.set_default_color_theme("green")
 
 janela = ctk.CTk()
 
-janela.geometry("800x550")
+janela.geometry("800x700")
 janela.resizable(False,False)
 
 janela.title("Login do Sistema")
